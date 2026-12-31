@@ -153,8 +153,17 @@ ul.l li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14
 .svc .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(217,168,108,.12);color:var(--gold2);font:900 18px Onest}
 .svc h3{font-size:21px;margin:14px 0 8px}
 .svc p{margin:0;font-size:15.5px;color:#cdd0de}
-.final{text-align:center;padding:120px 0 140px;overflow:hidden}
+.final{text-align:center;padding:170px 0 140px;overflow:hidden}
 .final h2{font-size:clamp(34px,5vw,64px);max-width:18ch;margin:0 auto}
+.me{max-width:640px;margin:0 auto 56px;padding:40px 34px 34px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);backdrop-filter:blur(14px)}
+.ava{width:112px;height:112px;margin:-96px auto 16px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--gold2),var(--gold),#ff6b4a);box-shadow:0 0 40px rgba(217,168,108,.35)}
+.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
+.who2 b{display:block;font:800 24px Onest}.who2 span{font-size:15px;color:var(--gold2)}
+.final .intro{margin:20px auto 0;color:#dcdeea;font-size:18px;max-width:46ch}
+.final .intro.small{font-size:16px;color:var(--mute);margin-top:16px}
+.key{margin:22px auto 0;padding:18px 22px;border-radius:18px;background:rgba(217,168,108,.12);border:1px solid rgba(217,168,108,.45);font:800 clamp(19px,2.2vw,24px)/1.3 Onest;color:var(--gold2)}
+.final h2{margin-bottom:34px}
+
 .final p{color:#cdd0e0;max-width:56ch;margin:22px auto 34px;font-size:18px}
 .sign{margin-top:30px;font-size:14px;color:var(--mute)}
 
@@ -309,12 +318,18 @@ ul.l li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14
 </section>
 
 <section class="final">
-  <div class="glow" style="width:700px;height:500px;background:#2a3fb8;left:50%;top:20%;transform:translateX(-50%);opacity:.4"></div>
+  <div class="glow" style="width:700px;height:520px;background:#2a3fb8;left:50%;top:10%;transform:translateX(-50%);opacity:.4"></div>
   <div class="wrap" style="position:relative">
-    <h2 class="rev">Начнём с одного ролика?</h2>
-    <p class="rev">Первая работа без обязательств. Понравится, заплатите столько, сколько посчитаете нужным. Не понравится, вы ничего не должны.</p>
+    <div class="me rev">
+      <div class="ava"><img src="img/artur.jpg" alt="Артур Лето"></div>
+      <div class="who2"><b>Артур Лето</b><span>частный маркетолог</span></div>
+      <p class="intro">Предлагаю взаимовыгодное сотрудничество. Первое полезное для вас я сделаю абсолютно бесплатно. Например, видео.</p>
+      <div class="key">Если понравится, заплатите столько, сколько посчитаете нужным.</div>
+      <p class="intro small">Если нет, вы ничего не должны. Никаких цен и договоров.</p>
+    </div>
+    <h2 class="rev">Дайте мне шанс <span class="gt">вас удивить</span></h2>
     <a class="btn wa rev" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Написать в WhatsApp</a>
-    <div class="sign">Artur Leto · +62 877 9879 6589</div>
+    <div class="sign">WhatsApp +62 877 9879 6589</div>
   </div>
 </section>
 
