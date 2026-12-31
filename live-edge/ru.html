@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Edge Axe Throwing: досье и идеи</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;700;800;900&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#070a1c;--bg2:#0b1030;--ink:#f3f1ec;--mute:#a9adc4;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.045);--gold:#d9a86c;--gold2:#f4d3a1;--red:#e3262f;--blue:#2a3fb8;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Onest,system-ui,sans-serif;margin:0;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.55}
+.gt{background:linear-gradient(100deg,var(--gold2),var(--gold) 45%,#ff6b4a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 14px Onest;color:var(--gold2);padding:8px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:99px;font:800 17px Onest;text-decoration:none;background:var(--wa);color:#062512;box-shadow:0 12px 34px rgba(37,211,102,.32),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(37,211,102,.45)}
+.btn svg{width:22px;height:22px}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+section{position:relative}
+.sec{padding:110px 0}
+.sec h2{font-size:clamp(32px,4.6vw,56px);max-width:20ch}
+.sec .lead{color:var(--mute);max-width:62ch;margin:18px 0 44px;font-size:18px}
+.lbl{font:800 13px Onest;color:var(--gold);margin-bottom:14px;display:block}
+
+/* ---------- первый экран ---------- */
+.hero{min-height:100svh;display:grid;align-items:center;padding:100px 0 60px;overflow:hidden}
+.hero .row{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(40px,6vw,80px);margin:22px 0 0}
+.hero .sub{font-size:19px;color:#cdd0e0;margin:24px 0 30px;max-width:46ch}
+.tabs{display:inline-flex;gap:4px;padding:5px;border-radius:99px;background:var(--glass);border:1px solid var(--line);margin-top:28px;backdrop-filter:blur(10px)}
+.tabs button{font:700 15px Onest;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:transparent;color:#cfd2e4;cursor:pointer;transition:background .3s,color .3s}
+.tabs button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206}
+.hint{font-size:14px;color:var(--mute);margin-top:12px}
+.stage{perspective:1400px;display:grid;place-items:center}
+.phone{width:min(330px,80vw);border-radius:48px;padding:11px;background:linear-gradient(150deg,#4a4f66,#0f1118 55%,#2b2e3c);box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.09),0 0 120px rgba(217,168,108,.18);transform-style:preserve-3d;transition:transform .2s ease-out;position:relative}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#000;z-index:5}
+.scr{position:relative;width:100%;aspect-ratio:9/16;border-radius:38px;overflow:hidden;background:#000}
+.pane{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}
+.pane.on{opacity:1;pointer-events:auto}
+.reel .s{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:sl 12s infinite}
+.reel .s:nth-child(1){background-image:url(img/p1.jpg)}
+.reel .s:nth-child(2){background-image:url(img/p5.jpg);animation-delay:3s}
+.reel .s:nth-child(3){background-image:url(img/p3.jpg);animation-delay:6s}
+.reel .s:nth-child(4){background-image:url(img/p4.jpg);animation-delay:9s}
+@keyframes sl{0%{opacity:0;transform:scale(1.18)}4%{opacity:1}25%{opacity:1}30%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 25%,transparent 50%,rgba(0,0,0,.8))}
+.cap{position:absolute;left:18px;right:18px;bottom:66px;z-index:3;font:900 26px/1.08 Onest;opacity:0;animation:cp 12s infinite;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.cap em{font-style:normal;color:var(--gold2)}
+.cap.c2{animation-delay:3s}.cap.c3{animation-delay:6s}.cap.c4{animation-delay:9s}
+@keyframes cp{0%{opacity:0;transform:translateY(16px)}5%{opacity:1;transform:none}22%{opacity:1}26%{opacity:0}100%{opacity:0}}
+.bar{position:absolute;top:54px;left:14px;right:14px;z-index:4;display:flex;gap:4px}
+.bar i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left;animation:pb 12s infinite linear}
+.bar i:nth-child(2)::after{animation-delay:3s}.bar i:nth-child(3)::after{animation-delay:6s}.bar i:nth-child(4)::after{animation-delay:9s}
+@keyframes pb{0%{transform:scaleX(0)}25%{transform:scaleX(1)}25.01%,100%{transform:scaleX(0)}}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.snd{position:absolute;right:14px;bottom:18px;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff;font:700 18px Onest;cursor:pointer;display:grid;place-items:center}
+.vbox{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:44px;align-items:start;margin-top:36px}
+.vplayer{border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 80px rgba(217,168,108,.12);background:#000}
+.vplayer video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.vlist{display:flex;flex-direction:column;gap:12px}
+.vrow{display:grid;grid-template-columns:74px 1fr;gap:16px;align-items:center;padding:10px;border-radius:18px;background:var(--glass);border:1px solid var(--line)}
+.vrow .im{aspect-ratio:9/16;border-radius:10px;background-size:cover;background-position:center}
+.vrow .t{font:800 12px Onest;color:var(--gold2);letter-spacing:.04em}
+.vrow b{display:block;font:800 17px Onest;margin:2px 0 4px}
+.vrow span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.vbox{grid-template-columns:1fr}.vplayer{max-width:360px;margin:0 auto;width:100%}}
+.who{position:absolute;left:18px;bottom:24px;z-index:4;font:700 14px Onest;display:flex;align-items:center;gap:8px}
+.who i{width:28px;height:28px;border-radius:50%;background:url(img/p4.jpg) center/cover;border:2px solid #fff}
+.bio{background:radial-gradient(400px 300px at 50% 0%,#2a3fb8,transparent 70%),#0a0f2e;padding:58px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:9px}
+.bio .av{width:86px;height:86px;border-radius:50%;background:url(img/p4.jpg) center/cover;border:3px solid var(--gold2);box-shadow:0 0 30px rgba(217,168,108,.4)}
+.bio b{font:800 19px Onest}.bio small{font-size:12.5px;color:#c9cce0;text-align:center}
+.bio a{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:700 14px Onest;text-decoration:none}
+.bio a.m{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206;border:0}
+.site{background:#0a0d1f}
+.site .top{display:flex;justify-content:space-between;align-items:center;padding:56px 14px 12px;font:900 13px Onest}
+.site .top span{background:var(--red);padding:6px 10px;border-radius:99px;font-size:11px}
+.site .hv{margin:0 10px;height:45%;border-radius:18px;background:url(img/p5.jpg) center/cover;position:relative;overflow:hidden}
+.site .hv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85))}
+.site .hv b{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;font:900 21px/1.05 Onest}
+.site .play{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);z-index:2;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,255,255,.15)}
+.site .play::before{content:"";border-left:16px solid #111;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.site .pts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 10px}
+.site .pts div{background:rgba(255,255,255,.06);border-radius:12px;padding:10px;font-size:12px}
+.site .pts b{display:block;font:900 17px Onest;color:var(--gold2)}
+.site .cta{margin:4px 10px;padding:13px;border-radius:12px;text-align:center;background:var(--red);font:900 14px Onest}
+
+/* ---------- досье ---------- */
+.dos{background:linear-gradient(180deg,var(--bg),var(--bg2) 30%,var(--bg))}
+.file{border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));backdrop-filter:blur(14px);overflow:hidden}
+.file .hd{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid var(--line);font:700 14px Onest;color:var(--mute)}
+.file .hd b{color:var(--ink)}
+.stamp{color:var(--red);border:2px solid var(--red);padding:4px 12px;border-radius:8px;transform:rotate(-4deg);font:900 13px Onest}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.kpi div{padding:26px 28px;border-right:1px solid var(--line)}
+.kpi div:last-child{border-right:0}
+.kpi b{display:block;font:900 clamp(30px,3.6vw,44px)/1 Onest;margin-bottom:8px}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi .bad b{color:#ff6b6b}
+.two{display:grid;grid-template-columns:1fr 1fr}
+.two>div{padding:30px 28px}
+.two>div+div{border-left:1px solid var(--line)}
+.two h3{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.dot{width:10px;height:10px;border-radius:50%}
+ul.l{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.l li{padding-left:28px;position:relative;font-size:16px}
+ul.l li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:4px}
+.plus li::before{background:rgba(37,211,102,.25);box-shadow:inset 0 0 0 1px #25d366}
+.minus li::before{background:rgba(255,107,107,.2);box-shadow:inset 0 0 0 1px #ff6b6b}
+.focus{padding:30px 28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.focus .f{border-radius:20px;padding:22px;background:rgba(217,168,108,.07);border:1px solid rgba(217,168,108,.22)}
+.focus .f h4{font-size:19px;margin:8px 0 8px;color:var(--gold2)}
+.focus .f p{margin:0;font-size:15px;color:#d4d6e4}
+.first{padding:30px 28px;border-top:1px solid var(--line)}
+.first h3{font-size:22px;margin-bottom:18px}
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-radius:18px;background:var(--glass);border:1px solid var(--line);transition:border-color .3s,transform .3s}
+.step:hover{border-color:rgba(217,168,108,.5);transform:translateX(4px)}
+.step .n{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:900 20px Onest;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206}
+.step b{font:800 17px Onest;display:block}
+.step span{font-size:14px;color:var(--mute)}
+.step em{font-style:normal;font:700 13px Onest;color:var(--gold2);white-space:nowrap}
+
+/* ---------- видео ---------- */
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.shot{border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--line)}
+.shot .im{aspect-ratio:9/12;background-size:cover;background-position:center;position:relative}
+.shot .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.75))}
+.shot .t{position:absolute;left:12px;top:12px;z-index:2;font:800 12px Onest;padding:5px 9px;border-radius:99px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.shot .c{padding:14px}
+.shot .c b{font:800 15px Onest;display:block;margin-bottom:4px}
+.shot .c span{font-size:13.5px;color:var(--mute)}
+.track{height:6px;border-radius:6px;background:var(--line);margin:22px 0 0;overflow:hidden}
+.track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--gold2));transform-origin:left;transform:scaleX(0);transition:transform 2.5s cubic-bezier(.3,.7,.2,1)}
+.track.in i{transform:scaleX(1)}
+.vnote{margin-top:18px;color:var(--mute);font-size:15px}
+
+/* ---------- ссылка в шапку ---------- */
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:center}
+.card{border-radius:24px;padding:26px;background:var(--glass);border:1px solid var(--line)}
+.ig{display:flex;gap:16px;align-items:center}
+.ig .av{width:72px;height:72px;border-radius:50%;background:url(img/p4.jpg) center/cover;flex:none}
+.ig b{font:800 17px Onest}
+.ig .st{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:4px 0}
+.ig .lk{font-size:14px;color:#8fb3ff}
+.arrow{font:900 40px Onest;color:var(--gold)}
+.after{display:grid;gap:10px}
+.after a{display:flex;justify-content:space-between;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);font:700 15px Onest;text-decoration:none}
+.after a.m{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206;border:0}
+
+/* ---------- услуги ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.svc{border-radius:22px;padding:26px;background:var(--glass);border:1px solid var(--line);transition:border-color .3s,background .3s}
+.svc:hover{border-color:rgba(217,168,108,.45);background:rgba(217,168,108,.06)}
+.svc .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(217,168,108,.12);color:var(--gold2);font:900 18px Onest}
+.svc h3{font-size:21px;margin:14px 0 8px}
+.svc p{margin:0;font-size:15.5px;color:#cdd0de}
+.final{text-align:center;padding:170px 0 140px;overflow:hidden}
+.final h2{font-size:clamp(34px,5vw,64px);max-width:18ch;margin:0 auto}
+.me{max-width:640px;margin:0 auto 56px;padding:40px 34px 34px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);backdrop-filter:blur(14px)}
+.ava{width:112px;height:112px;margin:-96px auto 16px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--gold2),var(--gold),#ff6b4a);box-shadow:0 0 40px rgba(217,168,108,.35)}
+.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
+.who2 b{display:block;font:800 24px Onest}.who2 span{font-size:15px;color:var(--gold2)}
+.final .intro{margin:20px auto 0;color:#dcdeea;font-size:18px;max-width:46ch}
+.final .intro.small{font-size:16px;color:var(--mute);margin-top:16px}
+.key{margin:22px auto 0;padding:18px 22px;border-radius:18px;background:rgba(217,168,108,.12);border:1px solid rgba(217,168,108,.45);font:800 clamp(19px,2.2vw,24px)/1.3 Onest;color:var(--gold2)}
+.final h2{margin-bottom:34px}
+
+.final p{color:#cdd0e0;max-width:56ch;margin:22px auto 34px;font-size:18px}
+.sign{margin-top:30px;font-size:14px;color:var(--mute)}
+
+@media(max-width:900px){
+ .hero .row,.two,.ba{grid-template-columns:1fr}
+ .two>div+div{border-left:0;border-top:1px solid var(--line)}
+ .kpi{grid-template-columns:1fr 1fr}.kpi div:nth-child(2){border-right:0}.kpi div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .focus,.grid{grid-template-columns:1fr}
+ .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .arrow{transform:rotate(90deg);justify-self:center}
+ .sec{padding:80px 0}
+ .step{grid-template-columns:44px 1fr}.step em{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}.reel .s:first-child,.cap:first-of-type{opacity:1}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<section class="hero">
+  <div class="glow" style="width:620px;height:620px;background:#2a3fb8;top:-160px;right:-120px"></div>
+  <div class="glow" style="width:480px;height:480px;background:#7a1420;bottom:-180px;left:-160px"></div>
+  <div class="wrap row">
+    <div>
+      <span class="eyebrow"><i></i>Подготовлено для Live Edge Axe Throwing · Калгари</span>
+      <h1>Так может выглядеть <span class="gt">Live Edge</span> в телефоне клиента</h1>
+      <p class="sub">Я изучил ваш сайт, Instagram и отзывы и собрал это из ваших фото. Ниже досье: что сильно, чего не хватает и с чего я бы начал.</p>
+      <a class="btn wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Написать в WhatsApp</a>
+      <div><div class="tabs" role="tablist"><button class="on" data-p="reel">Ролик</button><button data-p="bio">Ссылка в шапку</button><button data-p="site">Главная сайта</button></div></div>
+      <p class="hint">Ролик собран из ваших фото с Google Карт и настоящих отзывов. Нажмите на динамик, чтобы включить звук.</p>
+    </div>
+    <div class="stage"><div class="phone" id="ph"><div class="scr">
+      <div class="pane reel on" data-p="reel">
+        <video id="pv" src="video/rolik_ru.mp4" poster="video/poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <button class="snd" id="snd" aria-label="Включить звук">🔇</button>
+      </div>
+      <div class="pane bio" data-p="bio">
+        <div class="av"></div><b>Live Edge Axe Throwing</b><small>Калгари · сертификат WATL и WKTL<br>5.0 в Google · 661 отзыв</small>
+        <a class="m" href="#" onclick="return false">Забронировать дорожку <span>→</span></a>
+        <a href="#" onclick="return false">Лиги с января 2027 <span>→</span></a>
+        <a href="#" onclick="return false">Подарочные карты <span>→</span></a>
+        <a href="#" onclick="return false">Про нас на CBC, CTV, Global <span>→</span></a>
+      </div>
+      <div class="pane site" data-p="site">
+        <div class="top">LIVE EDGE <span>Book now</span></div>
+        <div class="hv"><div class="play"></div><b>От «никогда не держал топор» до первого яблочка</b></div>
+        <div class="pts"><div><b>5.0</b>661 отзыв</div><div><b>WATL</b>сертифицированы</div></div>
+        <div class="cta">Забронировать дорожку</div>
+      </div>
+    </div></div></div>
+  </div>
+</section>
+
+<section class="sec dos">
+  <div class="wrap">
+    <span class="lbl rev">Досье</span>
+    <h2 class="rev">Что я увидел, когда изучал Live Edge</h2>
+    <p class="lead rev">Смотрел сайт, Instagram, Facebook и отзывы в Google. Только то, что видно снаружи, ничего не придумано.</p>
+    <div class="file rev">
+      <div class="hd"><span>Объект: <b>Live Edge Axe Throwing</b>, 700 33 St NE, Калгари</span><span>Проверено: <b>декабрь 2026</b></span><span class="stamp">Есть потенциал</span></div>
+      <div class="kpi">
+        <div><b data-count="5.0">5.0</b><span>рейтинг Google, 661 отзыв</span></div>
+        <div><b>583</b><span>подписчика в Instagram, 310 постов</span></div>
+        <div><b>3</b><span>сюжета на ТВ: CBC, CTV, Global News</span></div>
+        <div class="bad"><b>0</b><span>роликов на сайте</span></div>
+      </div>
+      <div class="two">
+        <div><h3><span class="dot" style="background:#25d366"></span>Сильные стороны</h3><ul class="l plus">
+          <li>Идеальная репутация: 5.0 при 661 отзыве</li>
+          <li>Сертификаты мировых лиг WATL и WKTL, владельцы сами выступают на чемпионатах</li>
+          <li>Про вас снимали CBC, CTV и Global News</li>
+          <li>Онлайн-бронь и подарочные карты</li>
+          <li>Новые лиги стартуют в январе 2027</li>
+        </ul></div>
+        <div><h3><span class="dot" style="background:#ff6b6b"></span>Слабые места</h3><ul class="l minus">
+          <li>На сайте нет ни одного ролика, хотя бросок топора это готовое видео</li>
+          <li>Сюжеты с ТВ есть только ссылками, сами ролики на сайт не встроены</li>
+          <li>Instagram меньше, чем число отзывов: 583 подписчика на 661 отзыв</li>
+          <li>В шапке Instagram сайт и «ещё 1 ссылка», общей страницы со всеми ссылками нет</li>
+          <li>В середине декабря одна из ссылок на бронь вела на ошибку 404</li>
+        </ul></div>
+      </div>
+      <div class="focus">
+        <div class="f"><span class="lbl">Акцент 1</span><h4>Путь новичка</h4><p>Ваша же фраза: от «никогда не держал топор» до первого яблочка. Это главный страх и главная радость гостя.</p></div>
+        <div class="f"><span class="lbl">Акцент 2</span><h4>Хозяева на чемпионатах мира</h4><p>Сертификаты лиг WATL и WKTL и выступления на мировых чемпионатах. Это доверие с первого кадра.</p></div>
+        <div class="f"><span class="lbl">Акцент 3</span><h4>Лиги с января</h4><p>Повод написать всей базе гостей прямо сейчас и вернуть тех, кто был один раз.</p></div>
+      </div>
+      <div class="first">
+        <h3>Что бы я сделал в первую очередь</h3>
+        <div class="steps">
+          <div class="step rev"><div class="n">1</div><div><b>Короткий ролик: что вы, для кого и отзывы</b><span>На первый экран сайта, в Instagram и в рекламу</span></div><em>больше броней</em></div>
+          <div class="step rev"><div class="n">2</div><div><b>Одна ссылка в шапку Instagram</b><span>Бронь, лиги, подарочные карты, сюжеты ТВ в одном месте</span></div><em>меньше потерь</em></div>
+          <div class="step rev"><div class="n">3</div><div><b>Рассылка гостям про лиги</b><span>WhatsApp и почта по вашей базе</span></div><em>повторные визиты</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="glow" style="width:520px;height:520px;background:#7a1420;top:10%;right:-200px;opacity:.35"></div>
+  <div class="wrap">
+    <span class="lbl rev">Видео</span>
+    <h2 class="rev">Ролик на 36 секунд уже готов</h2>
+    <p class="lead rev">Собран из ваших фото с Google Карт, фактов с сайта и настоящих отзывов. Со своими съёмками зала он станет ещё живее.</p>
+    <div class="vbox">
+      <div class="vplayer rev"><video src="video/rolik_ru.mp4" poster="video/poster.jpg" controls playsinline preload="metadata"></video></div>
+      <div class="vlist">
+        <div class="vrow rev"><div class="im" style="background-image:url('video/k_1.6.jpg')"></div><div><span class="t">0-4 С</span><b>Страх новичка и ответ на него</b><span>«Ни разу не бросали топор?» и сразу «Научим с первого броска, тренер бесплатно».</span></div></div>
+        <div class="vrow rev"><div class="im" style="background-image:url('video/k_8.6.jpg')"></div><div><span class="t">4-10 С</span><b>Кто вы и для кого</b><span>Логотип, город и быстрые склейки: друзьям, парам, семьям, командам с работы.</span></div></div>
+        <div class="vrow rev"><div class="im" style="background-image:url('video/k_12.9.jpg')"></div><div><span class="t">10-18 С</span><b>Почему именно вы</b><span>Чемпионаты мира, сюжеты CBC, CTV и Global News, пиво и своя еда, лиги с января.</span></div></div>
+        <div class="vrow rev"><div class="im" style="background-image:url('video/k_19.6.jpg')"></div><div><span class="t">18-29 С</span><b>Рейтинг и отзывы</b><span>5.0 и 661 отзыв, потом три отзыва гостей дословно.</span></div></div>
+        <div class="vrow rev"><div class="im" style="background-image:url('video/k_33.jpg')"></div><div><span class="t">29-36 С</span><b>Призыв</b><span>«Забронируйте вечер», кнопка брони, сайт и телефон.</span></div></div>
+      </div>
+    </div>
+    <p class="vnote rev">Из того же материала выйдут ещё 3-4 рилса: «реакции новичков», «бросок чемпиона», «лиги: кто с нами».</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="lbl rev">Ссылка в шапку</span>
+    <h2 class="rev">Одна ссылка вместо «сайт и ещё 1»</h2>
+    <p class="lead rev">Человек пришёл из рилса и хочет забронировать. Каждый лишний переход теряет часть гостей.</p>
+    <div class="ba rev">
+      <div class="card"><span class="lbl">Сейчас</span>
+        <div class="ig"><div class="av"></div><div><b>liveedgeaxe</b><div class="st"><span>310 постов</span><span>583 подписчика</span></div><div class="lk">www.liveedgeaxe.com and 1 more</div></div></div>
+        <p style="color:var(--mute);font-size:15px;margin:16px 0 0">Две ссылки под кнопкой «and 1 more». Бронь, лиги и подарочные карты ищи сам.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="card"><span class="lbl">Будет</span>
+        <div class="after">
+          <a class="m" href="#" onclick="return false">Забронировать дорожку <span>→</span></a>
+          <a href="#" onclick="return false">Лиги с января 2027 <span>→</span></a>
+          <a href="#" onclick="return false">Подарочные карты <span>→</span></a>
+          <a href="#" onclick="return false">Про нас на CBC, CTV, Global <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="lbl rev">Что ещё могу</span>
+    <h2 class="rev">Всё, что нужно, чтобы гостей стало больше</h2>
+    <div class="grid" style="margin-top:40px" id="svc"></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="glow" style="width:700px;height:520px;background:#2a3fb8;left:50%;top:10%;transform:translateX(-50%);opacity:.4"></div>
+  <div class="wrap" style="position:relative">
+    <div class="me rev">
+      <div class="ava"><img src="img/artur.jpg" alt="Артур Лето"></div>
+      <div class="who2"><b>Артур Лето</b><span>частный маркетолог</span></div>
+      <p class="intro">Предлагаю взаимовыгодное сотрудничество. Первое полезное для вас я сделаю абсолютно бесплатно. Например, видео.</p>
+      <div class="key">Если понравится, заплатите столько, сколько посчитаете нужным.</div>
+      <p class="intro small">Если нет, вы ничего не должны. Никаких цен и договоров.</p>
+    </div>
+    <h2 class="rev">Дайте мне шанс <span class="gt">вас удивить</span></h2>
+    <a class="btn wa rev" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Написать в WhatsApp</a>
+    <div class="sign">WhatsApp +62 877 9879 6589</div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const WA='https://wa.me/6287798796589?text=Hi%20Artur%2C%20this%20is%20Live%20Edge%20Axe%20Throwing';
+document.querySelectorAll('a.wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener'});
+const S=[
+ ['▶','Рилсы и короткие ролики','Вертикальные ролики из ваших фото и видео для Instagram, TikTok и Facebook.'],
+ ['★','Продающее видео для сайта','15 секунд на первый экран, чтобы человек сразу видел, каково у вас.'],
+ ['◎','Сайт или новая главная','Быстрая, понятная, с видео и рабочей бронью.'],
+ ['↗','Ссылка для шапки Instagram','Одна красивая страница со всеми ссылками, как выше.'],
+ ['✉','Рассылки по вашей базе','WhatsApp и почта гостям: лиги, подарочные карты, свободные дорожки.'],
+ ['⌕','Поиск клиентов','Можем попробовать: нахожу компании под корпоративы и готовлю каждой личное предложение, как эту страницу.']
+];
+document.getElementById('svc').innerHTML=S.map(s=>`<div class="svc rev"><div class="ic">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(x=>io.observe(x));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.p));
+}));
+const pv=document.getElementById('pv'),snd=document.getElementById('snd');
+snd.addEventListener('click',()=>{pv.muted=!pv.muted;if(!pv.muted){pv.currentTime=0;pv.play()}snd.textContent=pv.muted?'🔇':'🔊';snd.setAttribute('aria-label',pv.muted?'Включить звук':'Выключить звук')});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p==='reel')pv.play();else{pv.pause();pv.muted=true;snd.textContent='🔇'}}));
+const ph=document.getElementById('ph');
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;ph.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`});
+}
+if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const l=new Lenis({lerp:.09});const f=t=>{l.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+}
+</script>
+</body>
+</html>
