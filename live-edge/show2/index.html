@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Live Edge: ваши сильные стороны</title>
+<title>Live Edge: your strengths</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@700;900&display=swap">
@@ -46,6 +46,7 @@ html,body{height:100%;background:#0a0418;color:#fff;font-family:Manrope,system-u
 .card .lab{color:#2a2a2a}
 .big{font:400 clamp(84px,27vw,112px)/.88 Dela;letter-spacing:-.02em}
 .big.w{font-size:clamp(50px,17vw,66px)}
+.big.m{font-size:clamp(64px,20vw,86px)}
 .small{font:900 clamp(18px,5vw,24px)/1 Unbounded}
 .card .p{color:#2b2b2b;font-size:clamp(14px,3.9vw,16px)}
 .src{font:700 12px Manrope;color:#444;opacity:.8}
@@ -85,7 +86,7 @@ html,body{height:100%;background:#0a0418;color:#fff;font-family:Manrope,system-u
 /* инстаграм */
 .ig{width:min(360px,86vw);border-radius:24px;background:#fff;color:#111;padding:20px;text-align:left;box-shadow:0 40px 100px rgba(0,0,0,.5)}
 .ig .top{display:flex;gap:14px;align-items:center}
-.ig .av{width:64px;height:64px;border-radius:50%;background:url(../show/img/hall.jpg) center/cover;border:3px solid #ff1fa9;flex:none}
+.ig .av{width:64px;height:64px;border-radius:50%;background:#ddd center/cover;border:3px solid #ff1fa9;flex:none}
 .ig b{font:800 17px Manrope}.ig .st{font:600 13px Manrope;color:#666;margin-top:3px}
 .ig .lk{position:relative;display:inline-block;margin-top:12px;font:700 14px Manrope;color:#2453c8}
 .ig .lk svg{position:absolute;left:-14px;top:-12px;width:calc(100% + 28px);height:calc(100% + 24px);overflow:visible}
@@ -134,6 +135,7 @@ html,body{height:100%;background:#0a0418;color:#fff;font-family:Manrope,system-u
 #bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
 #bars i b{display:block;height:100%;width:0;background:#fff;transition:width .5s}
 #brand{position:fixed;top:calc(max(14px,env(safe-area-inset-top)) + 14px);left:0;right:0;text-align:center;font:900 11px Unbounded;letter-spacing:.2em;opacity:.75;z-index:30;pointer-events:none}
+#brand.long{font-size:9.5px;letter-spacing:.1em;padding:0 50px}
 #nav{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;z-index:30;transition:opacity .4s}
 #nav.hide{opacity:0;pointer-events:none}
 #nav button{min-height:48px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(10,4,24,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:900 13px Unbounded;cursor:pointer}
@@ -156,9 +158,9 @@ html,body{height:100%;background:#0a0418;color:#fff;font-family:Manrope,system-u
 <div id="stage"></div>
 <div id="bars"></div>
 <div id="brand"></div>
-<button id="snd" aria-label="Звук">🔊</button>
-<div id="nav" class="hide"><button id="prev">Назад</button><button id="next"><i class="tm"></i><span>Дальше →</span></button></div>
-<div id="load">ЗАГРУЗКА</div>
+<button id="snd" aria-label="Sound">🔊</button>
+<div id="nav" class="hide"><button id="prev">Back</button><button id="next"><i class="tm"></i><span>Next →</span></button></div>
+<div id="load">LOADING</div>
 <audio id="music" src="music.mp3" loop preload="auto"></audio>
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
@@ -176,36 +178,8 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {RGBShiftShader} from 'three/addons/shaders/RGBShiftShader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-/* ================= ДАННЫЕ БИЗНЕСА (шаблон: меняется только этот блок) ================= */
-const IMG='../show/img/';
-const D={
- brand:'LIVE EDGE · КАЛГАРИ',
- wa:'https://wa.me/6287798796589?text=Hi%20Artur%2C%20this%20is%20Live%20Edge%20Axe%20Throwing',
- phone:'+62 877 9879 6589',
- video:'../video/rolik_ru.mp4', poster:'../video/poster.jpg', artur:IMG+'artur.jpg',
- rain:'axe',
- slides:[
-  {k:'intro', t3:'LIVE\nEDGE', t3b:'ВАШИ СИЛЬНЫЕ\nСТОРОНЫ', p:'За минуту покажу, что у вас получается лучше всех. Собрано лично для Live Edge Axe Throwing, Калгари. Со звуком интереснее.', btn:'▶ Смотреть', bg:['#7a2cff','#0d0326']},
-  {k:'warp', words:['ВАШИ','СИЛЬНЫЕ','СТОРОНЫ'], auto:4.4, bg:['#3b16d8','#07021a']},
-  {k:'card', lab:'С чего всё началось', big:'ГАРАЖ', w:1, small:'в Эрдри', p:'Пара построила дорожку у себя в гараже, чтобы попасть на чемпионат мира.', src:'CTV News, ноябрь 2022', stk:'НАСТОЯЩИЕ!', bg:['#ff1fa9','#35085e']},
-  {k:'card', lab:'Сегодня у вас', count:5.0, dec:1, stars:1, p:'рейтинг в Google', stk:'ИДЕАЛ', bg:['#7a2cff','#12052e']},
-  {k:'card', lab:'И всё это по', count:661, p:'отзыву. Я прочитал 90 из них: все на пять звёзд.', stk:'ОГО', exit:'shatter', bg:['#ff1fa9','#2a0866']},
-  {k:'portal', lab:'О вас рассказывали', chips:['CBC','CTV','Global News','National Post'], p:'А вы сами выступаете на чемпионатах мира по метанию.', bg:['#1d4dff','#030a2e']},
-  {k:'rain', lab:'Кто к вам приходит', imgs:[['friends','Друзья'],['couple','Пары'],['family','Семьи'],['team','Команды']], bg:['#ff6a00','#3a0630']},
-  {k:'quote', t:'Час пролетел. Пришли новичками, ушли героями!', by:'Bret S. · отзыв в Google', bg:['#7a2cff','#12052e']},
-  {k:'quote', t:'Намного веселее, чем боулинг!', by:'Adam P. · отзыв в Google', exit:'shatter', bg:['#ff1fa9','#2a0866']},
-  {k:'glitch', t3:'НО\nОКАЗАЛОСЬ...', bg:['#1b1b2b','#020205'], ray:0},
-  {k:'card', bad:1, lab:'На вашем сайте', count:0, p:'роликов. А бросок топора сам по себе готовое видео.', stk:'ИСПРАВИМ', bg:['#ff2d4a','#2a0410']},
-  {k:'vs', lab:'Гостей больше, чем подписчиков', a:[661,'отзыв в Google'], b:[583,'подписчика в Instagram'], p:'Люди довольны, но в Instagram за вами не идут.', bg:['#7a2cff','#12052e']},
-  {k:'ig', lab:'Шапка Instagram сейчас', user:'liveedgeaxe', stat:'310 постов · 583 подписчика', link:'www.liveedgeaxe.com and 1 more', p:'Бронь, лиги и подарочные карты спрятаны. Каждый лишний клик теряет гостя.', bg:['#ff1fa9','#2a0866']},
-  {k:'morph', t:'Я ЗНАЮ,\nКТО ВАШ\nГОСТЬ', auto:4.8, bg:['#1b1b2b','#020205'], ray:0},
-  {k:'video', lab:'Уже сделал для вас', h:'Ролик на 36 секунд', note:'Материалы собраны автоматически по шаблону, поэтому качество невысокое. С моим личным вниманием и вашими свежими материалами будет намного лучше.', bg:['#3b16d8','#07021a']},
-  {k:'tiles', lab:'Что сделаю дальше', tiles:[['▶','Ролики','На сайт, в Instagram и в рекламу'],['↗','Ссылка в шапку','Бронь, лиги и подарочные карты в одном месте'],['✉','Рассылка гостям','WhatsApp и почта: лиги с января'],['◎','Таргет в Instagram и Facebook','Ваши ролики в рекламе для тех, кто живёт рядом, в Калгари'],['✦','Поиск клиентов','Компании под корпоративы, каждой личное предложение. Так же, как я нашёл вас.',1]], bg:['#ff1fa9','#2a0866']},
-  {k:'year', t3:'БОЛЬШЕ\nГОСТЕЙ', h:'В 2027 у вас может быть больше роликов, которые приводят больше гостей', p:'Каждую неделю ролик с ваших дорожек. Бронь в один клик прямо из Instagram. А 661 гость, который уже у вас был, получает повод вернуться.', bg:['#7a2cff','#12052e']},
-  {k:'final', name:'Артур Лето', role:'частный маркетолог', p:'Первое полезное для вас я сделаю абсолютно бесплатно. Позвольте мне вас удивить.', key:'Понравится, заплатите столько, сколько посчитаете нужным.', small:'Нет, вы ничего не должны.', btn:'Написать в WhatsApp', bg:['#ff1fa9','#2a0866']},
- ]
-};
-/* ===================================================================================== */
+/* ДАННЫЕ БИЗНЕСА: подставляет make_show.py из data/<slug>_show_<lang>.json */
+const D={"brand": "LIVE EDGE · CALGARY", "wa": "https://wa.me/6287798796589?text=Hi%20Artur%2C%20this%20is%20Live%20Edge%20Axe%20Throwing", "phone": "+62 877 9879 6589", "video": "../video/rolik_en.mp4", "poster": "../video/poster_en.jpg", "artur": "../show/img/artur.jpg", "rain": "axe", "slides": [{"k": "intro", "t3": "LIVE\nEDGE", "t3b": "YOUR\nSTRENGTHS", "p": "In one minute I'll show you what you do better than anyone. Made personally for Live Edge Axe Throwing, Calgary. Better with sound.", "btn": "▶ Watch", "bg": ["#7a2cff", "#0d0326"]}, {"k": "warp", "words": ["YOUR", "REAL", "STRENGTHS"], "auto": 4.4, "bg": ["#3b16d8", "#07021a"]}, {"k": "card", "bg": ["#ff1fa9", "#35085e"], "lab": "Where it all started", "big": "GARAGE", "w": 1, "small": "in Airdrie", "p": "A couple built a lane in their own garage to make it to the World Championship.", "src": "CTV News, November 2022", "stk": "THE REAL DEAL!"}, {"k": "card", "lab": "Today you have", "count": 5.0, "dec": 1, "stars": 1, "p": "Google rating", "stk": "PERFECT", "bg": ["#7a2cff", "#12052e"]}, {"k": "card", "lab": "And that is from", "count": 661, "p": "reviews. I read 90 of them: all five stars.", "stk": "WOW", "exit": "shatter", "bg": ["#ff1fa9", "#2a0866"]}, {"k": "portal", "lab": "You have been featured by", "chips": ["CBC", "CTV", "Global News", "National Post"], "p": "And you compete at the World Axe Throwing Championships yourselves.", "bg": ["#1d4dff", "#030a2e"]}, {"k": "rain", "lab": "Who comes to you", "imgs": [["../show/img/friends.jpg", "Friends"], ["../show/img/couple.jpg", "Couples"], ["../show/img/family.jpg", "Families"], ["../show/img/team.jpg", "Teams"]], "bg": ["#ff6a00", "#3a0630"]}, {"k": "quote", "t": "The hour flew by… took us from zero’s to hero’s.", "by": "Bret S. · Google review", "bg": ["#7a2cff", "#12052e"]}, {"k": "quote", "t": "So much better than bowling!", "by": "Adam P. · Google review", "exit": "shatter", "bg": ["#ff1fa9", "#2a0866"]}, {"k": "glitch", "t3": "BUT HERE'S\nTHE THING...", "bg": ["#1b1b2b", "#020205"], "ray": 0}, {"k": "card", "bad": 1, "lab": "On your website", "count": 0, "p": "videos. And an axe throw is a ready-made video.", "stk": "FIXABLE", "bg": ["#ff2d4a", "#2a0410"]}, {"k": "vs", "bg": ["#7a2cff", "#12052e"], "lab": "More guests than followers", "a": [661, "Google reviews"], "b": [583, "Instagram followers"], "p": "People love you, but they don't follow you on Instagram."}, {"k": "ig", "lab": "Your Instagram bio now", "user": "liveedgeaxe", "stat": "310 posts · 583 followers", "link": "www.liveedgeaxe.com and 1 more", "p": "Booking, leagues and gift cards are hidden. Every extra click loses a guest.", "av": "../show/img/hall.jpg", "bg": ["#ff1fa9", "#2a0866"]}, {"k": "morph", "t": "I KNOW\nWHO YOUR\nGUEST IS", "auto": 4.8, "bg": ["#1b1b2b", "#020205"], "ray": 0}, {"k": "video", "lab": "Already made for you", "h": "A 36-second video", "note": "Everything here was put together automatically from a template, so the quality is modest. With my personal attention and your own fresh footage, it will be much better.", "bg": ["#3b16d8", "#07021a"]}, {"k": "tiles", "lab": "What I'll do next", "tiles": [["▶", "Videos", "For your site, Instagram and ads"], ["↗", "Link in bio", "Booking, leagues and gift cards in one place"], ["✉", "Guest follow-ups", "WhatsApp and email: leagues from January"], ["◎", "Instagram & Facebook ads", "Your videos shown to people who live nearby in Calgary"], ["✦", "Finding clients", "Companies for team events, each with a personal offer. The same way I found you.", 1]], "bg": ["#ff1fa9", "#2a0866"]}, {"k": "year", "t3": "MORE\nGUESTS", "h": "In 2027 you could have more videos that bring in more guests", "p": "A new video from your lanes every week. Booking in one click right from Instagram. And 661 guests who have already been to you get a reason to come back.", "bg": ["#7a2cff", "#12052e"]}, {"k": "final", "name": "Artur Leto", "role": "independent marketer", "p": "I'll do the first useful thing for you completely free. Let me surprise you.", "key": "If you like it, pay whatever you think it's worth.", "small": "If not, you owe nothing.", "btn": "Message on WhatsApp", "bg": ["#ff1fa9", "#2a0866"]}], "lang": "en", "ui_watch": "Watch"};
 
 const $=s=>document.querySelector(s);
 const WA_SVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
@@ -215,13 +189,13 @@ function html(s,i){
  const wrap=x=>`<div class="wrap">${x}</div>`;
  switch(s.k){
  case 'intro': return wrap(`<p class="p">${s.p}</p><button class="btn" id="start">${s.btn}</button>`);
- case 'card': return `<div class="holder in"><div class="tilt"><div class="card ${s.bad?'bad':''}"><div class="lab">${s.lab}</div>${s.big?`<div class="big ${s.w?'w':''}">${s.big}</div>`:`<div class="big" data-count="${s.count}" data-dec="${s.dec||0}">0</div>`}${s.stars?'<div class="stars">★★★★★</div>':''}${s.small?`<div class="small">${s.small}</div>`:''}<div class="p">${s.p}</div>${s.src?`<div class="src">${s.src}</div>`:''}</div><div class="stk">${s.stk}</div></div></div>`;
+ case 'card': return `<div class="holder in"><div class="tilt"><div class="card ${s.bad?'bad':''}"><div class="lab">${s.lab}</div>${s.big?`<div class="big ${s.w?'w':''}"${s.big.length>5?' style="font-size:clamp(42px,14vw,56px)"':''}>${s.big}</div>`:`<div class="big ${s.count>=1000?'m':''}" data-count="${s.count}" data-dec="${s.dec||0}">0</div>`}${s.stars?'<div class="stars">★★★★★</div>':''}${s.small?`<div class="small">${s.small}</div>`:''}<div class="p">${s.p}</div>${s.src?`<div class="src">${s.src}</div>`:''}</div><div class="stk">${s.stk}</div></div></div>`;
  case 'quote': return `<div class="in tilt"><div class="q"><div class="qm">“</div><div class="t">${s.t}</div><div class="st">★★★★★</div><div class="by">${s.by}</div></div></div>`;
  case 'portal': return wrap(`<div class="lab">${s.lab}</div><div class="chips">${s.chips.map((c,k)=>`<b style="animation-delay:${.7+k*.18}s">${c}</b>`).join('')}</div><p class="p" style="max-width:24ch">${s.p}</p>`);
- case 'rain': return wrap(`<div class="lab">${s.lab}</div><div class="fan">${s.imgs.map((m,k)=>{const L=['0%','50%','1%','49%'][k],T=['0%','2%','52%','54%'][k],r=[-4,3,3,-3][k];return `<i style="background-image:url(${IMG+m[0]}.jpg);left:${L};top:${T};--r:${r}deg;animation-delay:${.3+k*.15}s;z-index:${k}"><span>${m[1]}</span></i>`}).join('')}</div>`);
+ case 'rain': return wrap(`<div class="lab">${s.lab}</div><div class="fan">${s.imgs.map((m,k)=>{const L=['0%','50%','1%','49%'][k],T=['0%','2%','52%','54%'][k],r=[-4,3,3,-3][k];return `<i style="background-image:url(${m[0]});background-position:${m[2]||"50% 50%"};left:${L};top:${T};--r:${r}deg;animation-delay:${.3+k*.15}s;z-index:${k}"><span>${m[1]}</span></i>`}).join('')}</div>`);
  case 'vs': return `<div class="holder in"><div class="tilt"><div class="card"><div class="lab">${s.lab}</div><div class="vs"><div><div class="n" data-count="${s.a[0]}">0</div><span>${s.a[1]}</span></div><em>VS</em><div><div class="n" data-count="${s.b[0]}">0</div><span>${s.b[1]}</span></div></div><div class="p">${s.p}</div></div></div></div>`;
- case 'ig': return wrap(`<div class="lab">${s.lab}</div><div class="ig in"><div class="top"><div class="av"></div><div><b>${s.user}</b><div class="st">${s.stat}</div></div></div><div class="lk">${s.link}<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M8 22 C 10 4, 90 2, 94 18 S 40 40, 12 30 S 20 6, 60 6"/></svg></div></div><p class="p">${s.p}</p>`);
- case 'video': return wrap(`<div class="lab">${s.lab}</div><div class="phone in"><div class="scr"><video id="vid" src="${D.video}" poster="${D.poster}" playsinline preload="metadata"></video><button class="pp" id="pp" aria-label="Смотреть"><i></i></button></div></div><p class="note">${s.note}</p>`);
+ case 'ig': return wrap(`<div class="lab">${s.lab}</div><div class="ig in"><div class="top"><div class="av" style="background-image:url(${s.av})"></div><div><b>${s.user}</b><div class="st">${s.stat}</div></div></div><div class="lk">${s.link}<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M8 22 C 10 4, 90 2, 94 18 S 40 40, 12 30 S 20 6, 60 6"/></svg></div></div><p class="p">${s.p}</p>`);
+ case 'video': return wrap(`<div class="lab">${s.lab}</div><div class="phone in"><div class="scr"><video id="vid" src="${D.video}" poster="${D.poster}" playsinline preload="metadata"></video><button class="pp" id="pp" aria-label="${D.ui_watch}"><i></i></button></div></div><p class="note">${s.note}</p>`);
  case 'tiles': return wrap(`<div class="lab">${s.lab}</div><div class="tiles">${s.tiles.map((t,k)=>`<div class="tile ${t[3]?'hot':''}" style="animation-delay:${.25+k*.16}s"><div class="ic">${t[0]}</div><b>${t[1]}</b><span>${t[2]}</span></div>`).join('')}</div>`);
  case 'year': return wrap(`${s.lab?`<div class="lab" style="color:var(--lime)">${s.lab}</div>`:''}${s.h?`<div class="h" style="font-size:clamp(21px,5.6vw,32px);max-width:20ch">${s.h}</div>`:''}<p class="p" style="font-size:clamp(15px,4.2vw,19px);max-width:30ch">${s.p}</p>`);
  case 'final': return `<div class="me in"><div class="ava"><img src="${D.artur}" alt=""></div><b>${s.name}</b><div class="role">${s.role}</div><p class="p">${s.p}</p><div class="key">${s.key}</div><p class="p" style="opacity:.75;font-size:14px;margin-top:10px">${s.small}</p><a class="wa" href="${D.wa}" target="_blank" rel="noopener">${WA_SVG}${s.btn}</a><div class="sign">WhatsApp ${D.phone}</div></div>`;
@@ -231,7 +205,7 @@ function html(s,i){
 const Z=matchMedia('(min-width:900px) and (min-height:760px)').matches?Math.min(1.4,innerHeight/680):1;document.documentElement.style.setProperty('--z',Z);
 const stage=$('#stage');
 D.slides.forEach((s,i)=>{const el=document.createElement('section');el.className='sl k-'+s.k;el.innerHTML=html(s,i);stage.appendChild(el);s.el=el;$('#bars').insertAdjacentHTML('beforeend','<i><b></b></i>')});
-$('#brand').textContent=D.brand;
+$('#brand').textContent=D.brand;if(D.brand.length>24)$('#brand').classList.add('long');
 
 /* ---------- звук ---------- */
 let sound=true,AC=null;
@@ -347,6 +321,23 @@ function makeAxe(){const g=new THREE.Group();
  const edge=new THREE.Mesh(new THREE.TorusGeometry(.27,.012,4,24,1.1),new THREE.MeshBasicMaterial({color:'#ffffff'}));edge.position.set(.06,.58,.0);edge.rotation.z=-.55;g.add(edge);
  return g}
 
+// стрела (foam=1: мягкий наконечник для лучного боя)
+function makeArrow(foam){const g=new THREE.Group();
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1.7,8),new THREE.MeshStandardMaterial({color:foam?'#1c1c22':'#c9a06a',roughness:.5,metalness:.1}));g.add(shaft);
+ const tip=foam?new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.16,20),new THREE.MeshStandardMaterial({color:'#ff7a1a',roughness:.8,emissive:'#ff5a00',emissiveIntensity:.35}))
+  :new THREE.Mesh(new THREE.ConeGeometry(.055,.2,12),new THREE.MeshStandardMaterial({color:'#dfe6f0',roughness:.2,metalness:1}));
+ tip.position.y=.92;g.add(tip);
+ const fm=new THREE.MeshStandardMaterial({color:foam?'#19c8ff':'#ff1fa9',side:THREE.DoubleSide,roughness:.6,emissive:foam?'#0a6aa0':'#5a0035',emissiveIntensity:.5});
+ for(let k=0;k<3;k++){const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(.12,.05);sh.lineTo(.12,.3);sh.lineTo(0,.34);sh.closePath();const f=new THREE.Mesh(new THREE.ShapeGeometry(sh),fm);f.position.y=-.82;f.rotation.y=k*2.094;g.add(f)}
+ return g}
+// велосипедное колесо
+function makeWheel(){const g=new THREE.Group();
+ g.add(new THREE.Mesh(new THREE.TorusGeometry(.55,.07,12,48),new THREE.MeshStandardMaterial({color:'#1a1a1f',roughness:.9})));
+ g.add(new THREE.Mesh(new THREE.TorusGeometry(.5,.025,8,48),new THREE.MeshStandardMaterial({color:'#5fd35a',roughness:.3,metalness:.6,emissive:'#1f6a1c',emissiveIntensity:.5})));
+ const sm=new THREE.MeshStandardMaterial({color:'#e8edf2',roughness:.2,metalness:1});
+ for(let k=0;k<12;k++){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,.5,4),sm);sp.rotation.z=k*Math.PI/12;g.add(sp)}
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.12,16),sm);hub.rotation.x=Math.PI/2;g.add(hub);
+ g.scale.setScalar(1.1);return g}
 // частицы-текст
 function samplePts(text,n,W){const c=document.createElement('canvas'),S=700;c.width=c.height=S;const x=c.getContext('2d');x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
  const lines=text.split('\n');let fs=150;x.font=`${fs}px Dela`;const mw=Math.max(...lines.map(l=>x.measureText(l).width));fs=Math.min(fs,fs*S*.92/mw);x.font=`${fs}px Dela`;
@@ -384,7 +375,7 @@ const build={
   disc.position.z=-.2;const grp=new THREE.Group();grp.add(tor,disc);grp.scale.setScalar(.01);G.add(grp);
   tween(1.2,e=>{grp.scale.setScalar(sc*e);grp.rotation.z=(1-e)*2.5},E.b,.05);
   upd.push((dt,t)=>{tor.rotation.x=Math.sin(t*.6)*.35;tor.rotation.y=Math.cos(t*.45)*.35;disc.material.uniforms.t.value=t});sfx('boom',.7)},
- rain(s){const V=vis(-3),N=mob?14:26;for(let k=0;k<N;k++){const a=makeAxe();a.scale.setScalar(.75+Math.random()*.6);a.position.set((Math.random()-.5)*V.w*1.1,V.h*(.6+Math.random()*1.2),-1-Math.random()*6);a.userData={v:2+Math.random()*2.5,r:new THREE.Vector3(Math.random()*3,Math.random()*3,Math.random()*4)};G.add(a)}
+ rain(s){const V=vis(-3),N=mob?14:26;for(let k=0;k<N;k++){const a=(D.rain==='arrow'?makeArrow:D.rain==='foam'?()=>makeArrow(1):D.rain==='wheel'?makeWheel:makeAxe)();a.scale.setScalar(.75+Math.random()*.6);a.position.set((Math.random()-.5)*V.w*1.1,V.h*(.6+Math.random()*1.2),-1-Math.random()*6);a.userData={v:2+Math.random()*2.5,r:new THREE.Vector3(Math.random()*3,Math.random()*3,Math.random()*4)};G.add(a)}
   upd.push(dt=>{G.children.forEach(a=>{a.position.y-=a.userData.v*dt;a.rotation.x+=a.userData.r.x*dt;a.rotation.y+=a.userData.r.y*dt;a.rotation.z+=a.userData.r.z*dt;if(a.position.y<-V.h*.8){a.position.y=V.h*.8;a.position.x=(Math.random()-.5)*V.w*1.1}})});
   setTimeout(()=>sfx('pop'),400);setTimeout(()=>sfx('pop'),560);setTimeout(()=>sfx('pop'),720)},
  glitch(s){const m=T3(s.t3,{face:'#ffffff',side:'#ff1fa9',depth:.6,maxW:.88,maxH:.42});const s0=m.userData.s;G.add(m);
@@ -419,8 +410,9 @@ function floaters(n,lime){const V=vis(-2);for(let k=0;k<n;k++){const m=new THREE
 /* ---------- навигация ---------- */
 let cur=-1,busy=false,autoT=null;
 const flashEl=$('#flash');function flash(){flashEl.classList.remove('on');void flashEl.offsetWidth;flashEl.classList.add('on')}
+function fmt(x,dec){if(dec)return x.toFixed(dec);return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,D.lang==='en'?',':'\u00a0')}
 function count(el){const to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),t0=performance.now(),Dd=1300;let last=-1;
- const f=t=>{const p=Math.min(1,(t-t0)/Dd),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec);const st=Math.floor(p*16);if(st!==last){last=st;if(p<1)sfx('tick')}if(p<1)requestAnimationFrame(f);else{el.textContent=to.toFixed(dec);sfx('pop')}};
+ const f=t=>{const p=Math.min(1,(t-t0)/Dd),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e,dec);const st=Math.floor(p*16);if(st!==last){last=st;if(p<1)sfx('tick')}if(p<1)requestAnimationFrame(f);else{el.textContent=fmt(to,dec);sfx('pop')}};
  setTimeout(()=>requestAnimationFrame(f),650)}
 function leave3D(){if(!G)return;const g=G,s0=g.scale.x;G=null;upd=[];
  tween(.5,e=>{g.scale.setScalar(s0*(1+e*2.2));g.position.z=e*7},E.i).then(()=>{scene.remove(g);dispose(g)})}
