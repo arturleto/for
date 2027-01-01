@@ -31,7 +31,7 @@ html,body{height:100%;background:#0a0418;color:#fff;font-family:Manrope,system-u
 .tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
 
 /* старт */
-.k-intro .p{opacity:.9}
+.k-intro .p{opacity:1;color:#fff;font-weight:700;background:rgba(10,4,30,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);padding:14px 18px;border-radius:18px;max-width:36ch}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;border-radius:99px;border:0;cursor:pointer;font:900 16px Unbounded;color:var(--ink);background:var(--lime);box-shadow:0 0 0 6px rgba(215,255,31,.18),0 18px 50px rgba(215,255,31,.35);animation:pulse 1.8s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 14px rgba(215,255,31,.05),0 18px 50px rgba(215,255,31,.45)}}
 .k-intro .wrap{margin-top:auto;margin-bottom:4vh}
@@ -181,7 +181,7 @@ const D={
  video:'../video/rolik_ru.mp4', poster:'../video/poster.jpg', artur:IMG+'artur.jpg',
  rain:'axe',
  slides:[
-  {k:'intro', t3:'LIVE\nEDGE', t3b:'ВАШИ СИЛЬНЫЕ\nСТОРОНЫ', p:'За минуту покажу, что у вас получается лучше всех. Собрано лично для Live Edge Axe Throwing, Калгари. Со звуком интереснее.', btn:'▶ Смотреть', bg:['#ff1fa9','#2a0866']},
+  {k:'intro', t3:'LIVE\nEDGE', t3b:'ВАШИ СИЛЬНЫЕ\nСТОРОНЫ', p:'За минуту покажу, что у вас получается лучше всех. Собрано лично для Live Edge Axe Throwing, Калгари. Со звуком интереснее.', btn:'▶ Смотреть', bg:['#7a2cff','#0d0326']},
   {k:'warp', words:['ВАШИ','СИЛЬНЫЕ','СТОРОНЫ'], auto:4.4, bg:['#3b16d8','#07021a']},
   {k:'card', lab:'С чего всё началось', big:'ГАРАЖ', w:1, small:'в Эрдри', p:'Пара построила дорожку у себя в гараже, чтобы попасть на чемпионат мира.', src:'CTV News, ноябрь 2022', stk:'НАСТОЯЩИЕ!', bg:['#ff1fa9','#35085e']},
   {k:'card', lab:'Сегодня у вас', count:5.0, dec:1, stars:1, p:'рейтинг в Google', stk:'ИДЕАЛ', bg:['#7a2cff','#12052e']},
@@ -291,12 +291,13 @@ function warp(on){speedTo=on?150:3;ringOpTo=on?1:0;dampTo=on?.78:0;warpFovTo=on?
 
 // шрифт
 let font=null;
-function T3(str,{size=1,face='#ffffff',side='#ff1fa9',depth=.42,maxW=.86,maxH=.5,z=0,lh=1.12}={}){
+function T3(str,{size=1,face='#ffffff',face2=null,side='#ff1fa9',depth=.42,maxW=.86,maxH=.5,z=0,lh=1.12}={}){
  const g0=new THREE.Group(),lines=str.split('\n');
- const mf=new THREE.MeshStandardMaterial({color:face,metalness:.15,roughness:.55,emissive:face,emissiveIntensity:.02});
+ const mf=face2?new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,metalness:.15,roughness:.55}):new THREE.MeshStandardMaterial({color:face,metalness:.15,roughness:.55,emissive:face,emissiveIntensity:.02});
  const ms=new THREE.MeshStandardMaterial({color:side,metalness:.55,roughness:.3,emissive:side,emissiveIntensity:.22});
  lines.forEach((ln,i)=>{const g=new TextGeometry(ln,{font,size,height:depth,depth,curveSegments:5,bevelEnabled:true,bevelThickness:.05,bevelSize:.028,bevelSegments:2});g.center();const m=new THREE.Mesh(g,[mf,ms]);m.position.y=-(i-(lines.length-1)/2)*size*lh;g0.add(m)});
  const b=new THREE.Box3().setFromObject(g0),w=b.max.x-b.min.x,h=b.max.y-b.min.y,V=vis(z);
+ if(face2){const c1=new THREE.Color(face),c2=new THREE.Color(face2),c=new THREE.Color();g0.children.forEach(m=>{const P=m.geometry.attributes.position,C=new Float32Array(P.count*3);for(let k=0;k<P.count;k++){c.copy(c1).lerp(c2,1-(P.getY(k)+m.position.y-b.min.y)/h);C[k*3]=c.r;C[k*3+1]=c.g;C[k*3+2]=c.b}m.geometry.setAttribute('color',new THREE.BufferAttribute(C,3))})}
  const s=Math.min(V.w*maxW/w,V.h*maxH/h,1.6);g0.scale.setScalar(s);g0.userData.s=s;return g0;
 }
 function dispose(o){o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material)[].concat(x.material).forEach(m=>m.dispose())})}
@@ -354,9 +355,12 @@ function phonePts(n,w,h,cy){const out=new Float32Array(n*3),r=w*.16;for(let k=0;
 
 /* ---------- 3D сцены слайдов ---------- */
 const build={
- intro(s){const dk=Z>1;const a=T3(s.t3,{face:'#efe8ff',side:'#ff1fa9',depth:.55,maxH:dk?.22:.3});a.position.y=vis(0).h*(dk?.29:.2);G.add(a);
-  const b=T3(s.t3b,{face:'#d7ff1f',side:'#6b2bff',depth:.35,maxW:dk?.5:.78,maxH:dk?.1:.13});G.add(b);
-  const hh=o=>{const x=new THREE.Box3().setFromObject(o);return (x.max.y-x.min.y)/2};b.position.y=a.position.y-hh(a)-hh(b)-.3;
+ intro(s){const V=vis(0),wpp=V.h/innerHeight,land=innerWidth>innerHeight*1.1,wr=s.el.querySelector('.wrap').getBoundingClientRect();
+  const topPx=Math.max(64,innerHeight*.08),botPx=wr.top-28,Hpx=Math.max(140,botPx-topPx);
+  const a=T3(s.t3,{face:'#e4ff3a',face2:'#2fd4ff',side:'#6b2bff',depth:.55,maxW:land?.58:.86,maxH:.6*Hpx/innerHeight});
+  const b=T3(s.t3b,{face:'#ff3fb8',side:'#ffffff',depth:.3,maxW:land?.5:.8,maxH:.27*Hpx/innerHeight});G.add(a,b);
+  const hh=o=>{const x=new THREE.Box3().setFromObject(o);return (x.max.y-x.min.y)/2};const ha=hh(a),hb=hh(b),g=Math.min(.35,Hpx*wpp*.08);
+  const mid=(innerHeight/2-(topPx+botPx)/2)*wpp,top=mid+(2*ha+2*hb+g)/2;a.position.y=top-ha;b.position.y=a.position.y-ha-g-hb;
   [a,b].forEach((m,k)=>{const s0=m.userData.s;m.scale.setScalar(.01);tween(1.1,e=>m.scale.setScalar(s0*e),E.b,.2+k*.25)});
   upd.push((dt,t)=>{a.rotation.y=Math.sin(t*.7)*.28;a.rotation.x=Math.sin(t*.5)*.08;b.rotation.y=Math.sin(t*.7+1)*.2;a.position.z=Math.sin(t*1.1)*.2})},
  warp(s){warp(true);sfx('warp');
