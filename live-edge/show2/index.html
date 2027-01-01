@@ -137,7 +137,11 @@ html,body{height:100%;background:#0a0418;color:#fff;font-family:Manrope,system-u
 #nav{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;z-index:30;transition:opacity .4s}
 #nav.hide{opacity:0;pointer-events:none}
 #nav button{min-height:48px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(10,4,24,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:900 13px Unbounded;cursor:pointer}
-#nav #next{background:#fff;color:var(--ink);border-color:#fff;padding:0 28px}
+#nav #next{background:#fff;color:var(--ink);border-color:#fff;padding:0 28px;position:relative;overflow:hidden}
+#next .tm{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--lime)}
+#next span{position:relative}
+#next.run .tm{animation:tm 10s linear forwards}
+@keyframes tm{to{width:100%}}
 #snd{position:fixed;right:14px;top:calc(max(14px,env(safe-area-inset-top)) + 12px);z-index:31;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,4,24,.45);color:#fff;font-size:16px;cursor:pointer}
 #load{position:fixed;inset:0;display:grid;place-items:center;z-index:50;background:#0a0418;font:900 12px Unbounded;letter-spacing:.2em;transition:opacity .5s}
 #load.off{opacity:0;pointer-events:none}
@@ -153,7 +157,7 @@ html,body{height:100%;background:#0a0418;color:#fff;font-family:Manrope,system-u
 <div id="bars"></div>
 <div id="brand"></div>
 <button id="snd" aria-label="Звук">🔊</button>
-<div id="nav" class="hide"><button id="prev">Назад</button><button id="next">Дальше →</button></div>
+<div id="nav" class="hide"><button id="prev">Назад</button><button id="next"><i class="tm"></i><span>Дальше →</span></button></div>
 <div id="load">ЗАГРУЗКА</div>
 <audio id="music" src="music.mp3" loop preload="auto"></audio>
 
@@ -432,7 +436,9 @@ function go(n){if(n<0||n>=D.slides.length||n===cur||busy)return;busy=true;setTim
  setTimeout(()=>{G=new THREE.Group();scene.add(G);(build[s.k]||(()=>{}))(s);
   s.el.classList.add('on');s.el.querySelectorAll('[data-count]').forEach(count);
   if(s.k==='card'||s.k==='vs')setTimeout(()=>sfx('boom',.6),1500);
-  if(s.auto)autoT=setTimeout(()=>go(cur+1),s.auto*1000)},fwd?260:160);
+  const nx=$('#next');nx.classList.remove('run');
+  if(s.auto)autoT=setTimeout(()=>go(cur+1),s.auto*1000);
+  else if(!['intro','video','final'].includes(s.k)){void nx.offsetWidth;nx.classList.add('run');autoT=setTimeout(()=>go(cur+1),10000)}},fwd?260:160);
  [...$('#bars').children].forEach((b,k)=>b.firstChild.style.width=k<=n?'100%':'0');
  $('#nav').classList.toggle('hide',n===0);$('#prev').style.visibility=n<=1?'hidden':'visible';$('#next').style.display=s.k==='final'?'none':'';
 }
@@ -440,7 +446,7 @@ document.addEventListener('click',e=>{if(e.target.id==='start'){e.stopPropagatio
  const pp=e.target.closest('.pp');if(pp){e.stopPropagation();const v=$('#vid');music.volume=0;v.muted=!sound;v.currentTime=0;v.play();pp.classList.add('off');v.onended=()=>{music.volume=sound?.5:0;pp.classList.remove('off')};return}
  if(e.target.closest('#next')){go(cur+1);return}if(e.target.closest('#prev')){go(cur-1);return}
  if(e.target.closest('#snd')){sound=!sound;$('#snd').textContent=sound?'🔊':'🔇';const v=$('#vid');const vp=v&&!v.paused;music.volume=sound&&!vp?.5:0;if(v)v.muted=!sound;if(sound)music.play().catch(()=>{});return}
- if(e.target.closest('a,button,video')||cur<=0)return;go(e.clientX<innerWidth*.28?cur-1:cur+1)});
+ });
 addEventListener('keydown',e=>{if(['ArrowRight',' ','Enter'].includes(e.key)){e.preventDefault();cur===0?$('#start').click():go(cur+1)}if(e.key==='ArrowLeft')go(cur-1)});
 let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(tx===null||cur<=0)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?cur+1:cur-1);tx=null},{passive:true});
