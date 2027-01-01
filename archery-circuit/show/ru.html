@@ -240,6 +240,7 @@ html,body{touch-action:manipulation;height:100%;background:#0a0418;color:#fff;fo
 #nav.hide{opacity:0;pointer-events:none}
 #nav button{min-height:48px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(10,4,24,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:900 13px Unbounded;cursor:pointer}
 #nav #next{background:#fff;color:var(--ink);border-color:#fff;padding:0 28px;position:relative;overflow:hidden}
+#nav #again{background:#fff;color:var(--ink);border-color:#fff;padding:0 24px}
 #next .tm{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--lime)}
 #next span{position:relative}
 #next.run .tm{animation:tm var(--d,10s) linear forwards}
@@ -267,7 +268,7 @@ html[lang=ru] #rot::after{content:"Поверните телефон";}
 <div id="bars"></div>
 <div id="brand"></div>
 <button id="snd" aria-label="Звук">🔊</button>
-<div id="nav" class="hide"><button id="prev">Назад</button><button id="next"><i class="tm"></i><span>Дальше →</span></button></div>
+<div id="nav" class="hide"><button id="prev">Назад</button><button id="next"><i class="tm"></i><span>Дальше →</span></button><button id="again" style="display:none">↺ С начала</button></div>
 <div id="load">ЗАГРУЗКА</div>
 <div id="rot"></div>
 <audio id="music" src="music2.mp3" loop preload="none"></audio>
@@ -590,12 +591,12 @@ function go(n){if(n<0||n>=D.slides.length||n===cur||busy)return;busy=true;setTim
   if(s.k==='card'||s.k==='vs')later(()=>sfx('boom',.6),1500);
   armAuto(s)},fwd?260:160);
  [...$('#bars').children].forEach((b,k)=>b.firstChild.style.width=k<=n?'100%':'0');
- $('#nav').classList.toggle('hide',n===0);$('#prev').style.visibility=n<=1?'hidden':'visible';$('#next').style.display=s.k==='final'?'none':'';
+ $('#nav').classList.toggle('hide',n===0);$('#prev').style.visibility=n<=1?'hidden':'visible';$('#next').style.display=s.k==='final'?'none':'';$('#again').style.display=s.k==='final'?'':'none';
 }
 document.addEventListener('click',e=>{if(e.target.id==='start'){e.stopPropagation();ac().resume();started=true;syncMusic();go(1);try{history.pushState({g:1},'')}catch(_){}return}
  const pp=e.target.closest('.pp');if(pp){e.stopPropagation();const v=$('#vid');music.pause();v.muted=!sound;if(v.ended)v.currentTime=0;pp.classList.add('off');v.dataset.t=Date.now();v.play().catch(()=>{pp.classList.remove('off');syncMusic()});return}
  const vv=e.target.closest('#vid');if(vv&&!vv.paused&&Date.now()-(+vv.dataset.t||0)>450){e.stopPropagation();vv.pause();return}
- if(e.target.closest('#next')){go(cur+1);return}if(e.target.closest('#prev')){go(cur-1);return}
+ if(e.target.closest('#next')){go(cur+1);return}if(e.target.closest('#again')){go(1);return}if(e.target.closest('#prev')){go(cur-1);return}
  if(e.target.closest('#snd')){sound=!sound;const b=$('#snd');b.textContent=sound?'🔊':'🔇';b.setAttribute('aria-pressed',String(!sound));const v=$('#vid');if(v)v.muted=!sound;if(sound&&AC)AC.resume();syncMusic();return}
  });
 {const v=$('#vid');if(v){v.addEventListener('play',syncMusic);v.addEventListener('pause',()=>{if(!v.ended&&v.currentTime>0)$('#pp').classList.remove('off');syncMusic()});v.addEventListener('ended',()=>{$('#pp').classList.remove('off');syncMusic()})}}
