@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Live Edge: ваш 2026</title>
+<title>Live Edge: ваши сильные стороны</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@700;900&display=swap">
@@ -155,7 +155,7 @@ html,body{height:100%;background:#0a0418;color:#fff;font-family:Manrope,system-u
 <button id="snd" aria-label="Звук">🔊</button>
 <div id="nav" class="hide"><button id="prev">Назад</button><button id="next">Дальше →</button></div>
 <div id="load">ЗАГРУЗКА</div>
-<audio id="music" src="../show/music.mp3" loop preload="auto"></audio>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
@@ -175,14 +175,14 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 /* ================= ДАННЫЕ БИЗНЕСА (шаблон: меняется только этот блок) ================= */
 const IMG='../show/img/';
 const D={
- brand:'LIVE EDGE · 2026',
+ brand:'LIVE EDGE · КАЛГАРИ',
  wa:'https://wa.me/6287798796589?text=Hi%20Artur%2C%20this%20is%20Live%20Edge%20Axe%20Throwing',
  phone:'+62 877 9879 6589',
  video:'../video/rolik_ru.mp4', poster:'../video/poster.jpg', artur:IMG+'artur.jpg',
  rain:'axe',
  slides:[
-  {k:'intro', t3:'LIVE\nEDGE', t3b:'ВАШ 2026', p:'Ваш год за минуту. Собрано лично для Live Edge Axe Throwing, Калгари. Со звуком интереснее.', btn:'▶ Смотреть', bg:['#ff1fa9','#2a0866']},
-  {k:'warp', words:['ВАШ','2026','БЕЗ\nФИЛЬТРОВ'], auto:4.4, bg:['#3b16d8','#07021a']},
+  {k:'intro', t3:'LIVE\nEDGE', t3b:'ВАШИ СИЛЬНЫЕ\nСТОРОНЫ', p:'За минуту покажу, что у вас получается лучше всех. Собрано лично для Live Edge Axe Throwing, Калгари. Со звуком интереснее.', btn:'▶ Смотреть', bg:['#ff1fa9','#2a0866']},
+  {k:'warp', words:['ВАШИ','СИЛЬНЫЕ','СТОРОНЫ'], auto:4.4, bg:['#3b16d8','#07021a']},
   {k:'card', lab:'С чего всё началось', big:'ГАРАЖ', w:1, small:'в Эрдри', p:'Пара построила дорожку у себя в гараже, чтобы попасть на чемпионат мира.', src:'CTV News, ноябрь 2022', stk:'НАСТОЯЩИЕ!', bg:['#ff1fa9','#35085e']},
   {k:'card', lab:'Сегодня у вас', count:5.0, dec:1, stars:1, p:'рейтинг в Google', stk:'ИДЕАЛ', bg:['#7a2cff','#12052e']},
   {k:'card', lab:'И всё это по', count:661, p:'отзыву. Я прочитал 90 из них: все на пять звёзд.', stk:'ОГО', exit:'shatter', bg:['#ff1fa9','#2a0866']},
@@ -197,8 +197,8 @@ const D={
   {k:'morph', t:'Я ЗНАЮ,\nКТО ВАШ\nГОСТЬ', auto:4.8, bg:['#1b1b2b','#020205'], ray:0},
   {k:'video', lab:'Уже сделал для вас', h:'Ролик на 36 секунд', note:'Материалы собраны автоматически по шаблону, поэтому качество невысокое. С моим личным вниманием и вашими свежими материалами будет намного лучше.', bg:['#3b16d8','#07021a']},
   {k:'tiles', lab:'Что сделаю дальше', tiles:[['▶','Ролики','На сайт, в Instagram и в рекламу'],['↗','Ссылка в шапку','Бронь, лиги и подарочные карты в одном месте'],['✉','Рассылка гостям','WhatsApp и почта: лиги с января'],['◎','Поиск клиентов','Компании под корпоративы, каждой личное предложение. Так же, как я нашёл вас.',1]], bg:['#ff1fa9','#2a0866']},
-  {k:'year', t3:'2027', lab:'Ваш 2027, если работаем вместе', h:'Больше гостей через видео', p:'Каждую неделю ролик с ваших дорожек. Бронь в один клик прямо из Instagram. А 661 гость, который уже у вас был, получает повод вернуться.', bg:['#7a2cff','#12052e']},
-  {k:'final', name:'Артур Лето', role:'частный маркетолог', p:'Первое полезное для вас я сделаю абсолютно бесплатно.', key:'Понравится, заплатите столько, сколько посчитаете нужным.', small:'Нет, вы ничего не должны.', btn:'Написать в WhatsApp', bg:['#ff1fa9','#2a0866']},
+  {k:'year', t3:'БОЛЬШЕ\nГОСТЕЙ', h:'В 2027 у вас может быть больше роликов, которые приводят больше гостей', p:'Каждую неделю ролик с ваших дорожек. Бронь в один клик прямо из Instagram. А 661 гость, который уже у вас был, получает повод вернуться.', bg:['#7a2cff','#12052e']},
+  {k:'final', name:'Артур Лето', role:'частный маркетолог', p:'Первое полезное для вас я сделаю абсолютно бесплатно. Позвольте мне вас удивить.', key:'Понравится, заплатите столько, сколько посчитаете нужным.', small:'Нет, вы ничего не должны.', btn:'Написать в WhatsApp', bg:['#ff1fa9','#2a0866']},
  ]
 };
 /* ===================================================================================== */
@@ -219,7 +219,7 @@ function html(s,i){
  case 'ig': return wrap(`<div class="lab">${s.lab}</div><div class="ig in"><div class="top"><div class="av"></div><div><b>${s.user}</b><div class="st">${s.stat}</div></div></div><div class="lk">${s.link}<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M8 22 C 10 4, 90 2, 94 18 S 40 40, 12 30 S 20 6, 60 6"/></svg></div></div><p class="p">${s.p}</p>`);
  case 'video': return wrap(`<div class="lab">${s.lab}</div><div class="phone in"><div class="scr"><video id="vid" src="${D.video}" poster="${D.poster}" playsinline preload="metadata"></video><button class="pp" id="pp" aria-label="Смотреть"><i></i></button></div></div><p class="note">${s.note}</p>`);
  case 'tiles': return wrap(`<div class="lab">${s.lab}</div><div class="tiles">${s.tiles.map((t,k)=>`<div class="tile ${t[3]?'hot':''}" style="animation-delay:${.25+k*.16}s"><div class="ic">${t[0]}</div><b>${t[1]}</b><span>${t[2]}</span></div>`).join('')}</div>`);
- case 'year': return wrap(`<div class="lab" style="color:var(--lime)">${s.lab}</div>${s.h?`<div class="h" style="font-size:clamp(24px,6.6vw,38px)">${s.h}</div>`:''}<p class="p" style="font-size:clamp(15px,4.2vw,19px);max-width:30ch">${s.p}</p>`);
+ case 'year': return wrap(`${s.lab?`<div class="lab" style="color:var(--lime)">${s.lab}</div>`:''}${s.h?`<div class="h" style="font-size:clamp(21px,5.6vw,32px);max-width:20ch">${s.h}</div>`:''}<p class="p" style="font-size:clamp(15px,4.2vw,19px);max-width:30ch">${s.p}</p>`);
  case 'final': return `<div class="me in"><div class="ava"><img src="${D.artur}" alt=""></div><b>${s.name}</b><div class="role">${s.role}</div><p class="p">${s.p}</p><div class="key">${s.key}</div><p class="p" style="opacity:.75;font-size:14px;margin-top:10px">${s.small}</p><a class="wa" href="${D.wa}" target="_blank" rel="noopener">${WA_SVG}${s.btn}</a><div class="sign">WhatsApp ${D.phone}</div></div>`;
  default: return '';
  }
@@ -354,8 +354,9 @@ function phonePts(n,w,h,cy){const out=new Float32Array(n*3),r=w*.16;for(let k=0;
 
 /* ---------- 3D сцены слайдов ---------- */
 const build={
- intro(s){const dk=Z>1;const a=T3(s.t3,{face:'#efe8ff',side:'#ff1fa9',depth:.55,maxH:dk?.27:.34});a.position.y=vis(0).h*(dk?.25:.17);G.add(a);
-  const b=T3(s.t3b,{face:'#d7ff1f',side:'#6b2bff',depth:.35,maxW:.62,maxH:.08});b.position.y=vis(0).h*.17-a.userData.s*1.55-.2;G.add(b);
+ intro(s){const dk=Z>1;const a=T3(s.t3,{face:'#efe8ff',side:'#ff1fa9',depth:.55,maxH:dk?.22:.3});a.position.y=vis(0).h*(dk?.29:.2);G.add(a);
+  const b=T3(s.t3b,{face:'#d7ff1f',side:'#6b2bff',depth:.35,maxW:dk?.5:.78,maxH:dk?.1:.13});G.add(b);
+  const hh=o=>{const x=new THREE.Box3().setFromObject(o);return (x.max.y-x.min.y)/2};b.position.y=a.position.y-hh(a)-hh(b)-.3;
   [a,b].forEach((m,k)=>{const s0=m.userData.s;m.scale.setScalar(.01);tween(1.1,e=>m.scale.setScalar(s0*e),E.b,.2+k*.25)});
   upd.push((dt,t)=>{a.rotation.y=Math.sin(t*.7)*.28;a.rotation.x=Math.sin(t*.5)*.08;b.rotation.y=Math.sin(t*.7+1)*.2;a.position.z=Math.sin(t*1.1)*.2})},
  warp(s){warp(true);sfx('warp');
@@ -395,7 +396,7 @@ const build={
    let x=start[i]+(A[i]-start[i])*e1,y=start[i+1]+(A[i+1]-start[i+1])*e1,z=start[i+2]+(A[i+2]-start[i+2])*e1;
    x+=(B[i]-x)*e2;y+=(B[i+1]-y)*e2;z+=(B[i+2]-z)*e2;const w=Math.sin(t*3+k)*.015*(1-e2);pos[i]=x+w;pos[i+1]=y+w;pos[i+2]=z}g.attributes.position.needsUpdate=true})},
  video(s){floaters(4,true)},
- year(s){const m=T3(s.t3,{face:'#d7ff1f',side:'#ff1fa9',depth:1.1,maxW:.86,maxH:.3,size:1.4});const s0=m.userData.s;m.position.y=vis(0).h*(Z>1?.19:.13);G.add(m);
+ year(s){const m=T3(s.t3,{face:'#d7ff1f',side:'#ff1fa9',depth:.9,maxW:.88,maxH:.3,size:1.4});const s0=m.userData.s;m.position.y=vis(0).h*(Z>1?.19:.13);G.add(m);
   m.scale.setScalar(.01);m.rotation.y=-Math.PI*1.6;tween(1.3,e=>{m.scale.setScalar(s0*e);m.rotation.y=-Math.PI*1.6*(1-e)},E.b,.15).then(()=>{confetti(-1);flash();sfx('boom')});
   upd.push((dt,t)=>{if(m.scale.x>s0*.98){m.rotation.y=Math.sin(t*.8)*.3;m.position.y=vis(0).h*(Z>1?.19:.13)+Math.sin(t*1.3)*.12}})},
 };
